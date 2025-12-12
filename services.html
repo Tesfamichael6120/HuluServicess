@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - HuluService | Made by Tesfamichael</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #2C5F5D;
+            --accent: #FFD93D;
+            --neutral: #F8F9FA;
+            --text: #2D3748;
+        }
+        
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .search-input {
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .price-range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        
+        .price-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .price-range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="text-2xl font-bold text-gray-800" style="font-family: 'Playfair Display', serif;">
+                        HuluService
+                    </div>
+                    <span class="text-sm text-gray-600">Made by Tesfamichael</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Home</a>
+                    <a href="services.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium active">Services</a>
+                    <a href="providers.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Providers</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="tel:0961074620" class="text-sm text-gray-600 hover:text-gray-900">📞 0961074620</a>
+                    <a href="mailto:tesfamichael2061@gmail.com" class="text-sm text-gray-600 hover:text-gray-900">📧 Email Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-red-500 to-pink-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6" style="font-family: 'Playfair Display', serif;">
+                    Our Services
+                </h1>
+                <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                    Discover professional services tailored to your needs. From home maintenance to personal care, 
+                    find the perfect provider for every task.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-center">
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-md">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="Search services..." 
+                               class="search-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:outline-none">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-400">🔍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="filterByCategory('all')" class="filter-btn active px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        All Services
+                    </button>
+                    <button onclick="filterByCategory('maids')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Maids
+                    </button>
+                    <button onclick="filterByCategory('chefs')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Chefs
+                    </button>
+                    <button onclick="filterByCategory('drivers')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Drivers
+                    </button>
+                    <button onclick="filterByCategory('babysitters')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Babysitters
+                    </button>
+                    <button onclick="filterByCategory('plumbers')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Plumbers
+                    </button>
+                    <button onclick="filterByCategory('electricians')" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium">
+                        Electricians
+                    </button>
+                </div>
+
+                <!-- Price Range -->
+                <div class="flex items-center space-x-4">
+                    <label class="text-sm font-medium text-gray-700">Price Range:</label>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600">$15</span>
+                        <input type="range" id="price-range" min="15" max="100" value="100" 
+                               class="price-range-slider w-24">
+                        <span class="text-sm text-gray-600">$100+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <p class="text-gray-600">Showing <span id="results-count">24</span> services</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <label class="text-sm font-medium text-gray-700">Sort by:</label>
+                    <select id="sort-select" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-red-500">
+                        <option value="rating">Highest Rated</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="reviews">Most Reviews</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Service cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button id="load-more-btn" onclick="loadMoreServices()" 
+                        class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
+                    Load More Services
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Statistics -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4" style="font-family: 'Playfair Display', serif;">
+                    Service Statistics
+                </h2>
+                <p class="text-gray-600">Real-time insights into our service marketplace</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Popular Services</h3>
+                    <div id="popular-services-chart" style="height: 300px;"></div>
+                </div>
+                <div class="bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Average Pricing by Category</h3>
+                    <div id="pricing-chart" style="height: 300px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <h3 class="text-3xl font-bold mb-2" style="font-family: 'Playfair Display', serif;">HuluService</h3>
+                    <p class="text-gray-400">Made by Tesfamichael</p>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8 mb-6">
+                    <a href="tel:0961074620" class="flex items-center space-x-2 hover:text-gray-300 transition-colors">
+                        <span>📞</span>
+                        <span>0961074620</span>
+                    </a>
+                    <a href="mailto:tesfamichael2061@gmail.com" class="flex items-center space-x-2 hover:text-gray-300 transition-colors">
+                        <span>📧</span>
+                        <span>tesfamichael2061@gmail.com</span>
+                    </a>
+                </div>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400">
+                        © 2024 HuluService. All rights reserved. Made with ❤️ by Tesfamichael.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Services data
+        const servicesData = [
+            {
+                id: 1,
+                name: "Deep Home Cleaning",
+                category: "maids",
+                provider: "Maria Rodriguez",
+                rating: 4.9,
+                reviews: 127,
+                price: 25,
+                image: "resources/service-categories/maids.jpg",
+                description: "Comprehensive home cleaning with eco-friendly products",
+                features: ["Eco-friendly products", "Deep cleaning", "Satisfaction guarantee"],
+                availability: "Available Today"
+            },
+            {
+                id: 2,
+                name: "Gourmet Meal Preparation",
+                category: "chefs",
+                provider: "Chef Antoine Dubois",
+                rating: 4.8,
+                reviews: 89,
+                price: 50,
+                image: "resources/service-categories/chefs.jpg",
+                description: "Restaurant-quality meals prepared in your home",
+                features: ["Fresh ingredients", "Custom menu", "Dietary accommodations"],
+                availability: "Available Tomorrow"
+            },
+            {
+                id: 3,
+                name: "Executive Chauffeur",
+                category: "drivers",
+                provider: "Robert Smith",
+                rating: 4.9,
+                reviews: 156,
+                price: 35,
+                image: "resources/service-categories/drivers.jpg",
+                description: "Professional transportation service with luxury vehicles",
+                features: ["Luxury vehicles", "Professional driver", "Airport transfers"],
+                availability: "Available Today"
+            },
+            {
+                id: 4,
+                name: "Childcare & Development",
+                category: "babysitters",
+                provider: "Sarah Chen",
+                rating: 4.8,
+                reviews: 203,
+                price: 20,
+                image: "resources/service-categories/babysitters.jpg",
+                description: "Nurturing childcare with educational activities",
+                features: ["CPR certified", "Educational games", "Flexible hours"],
+                availability: "Available This Weekend"
+            },
+            {
+                id: 5,
+                name: "Emergency Plumbing",
+                category: "plumbers",
+                provider: "Mike Johnson",
+                rating: 4.7,
+                reviews: 178,
+                price: 45,
+                image: "resources/service-categories/plumbers.jpg",
+                description: "24/7 emergency plumbing repairs and installations",
+                features: ["24/7 availability", "Licensed & insured", "Warranty included"],
+                availability: "Available Today"
+            },
+            {
+                id: 6,
+                name: "Electrical Safety Inspection",
+                category: "electricians",
+                provider: "James Thompson",
+                rating: 4.9,
+                reviews: 145,
+                price: 40,
+                image: "resources/service-categories/electricians.jpg",
+                description: "Comprehensive electrical safety and maintenance",
+                features: ["Safety certified", "Code compliance", "Detailed reports"],
+                availability: "Available Today"
+            },
+            {
+                id: 7,
+                name: "Office Deep Cleaning",
+                category: "cleaners",
+                provider: "Professional Team",
+                rating: 4.9,
+                reviews: 267,
+                price: 30,
+                image: "resources/service-categories/cleaners.jpg",
+                description: "Commercial and office cleaning services",
+                features: ["Commercial grade", "After-hours service", "Disinfection protocols"],
+                availability: "Available Tomorrow"
+            },
+            {
+                id: 8,
+                name: "High-Rise Window Cleaning",
+                category: "window-cleaners",
+                provider: "SkyClean Pro",
+                rating: 4.8,
+                reviews: 134,
+                price: 35,
+                image: "resources/service-categories/window-cleaners.jpg",
+                description: "Professional window cleaning for all building types",
+                features: ["Safety certified", "Streak-free guarantee", "All building types"],
+                availability: "Available This Week"
+            },
+            {
+                id: 9,
+                name: "Mobile Hair Styling",
+                category: "hair-stylists",
+                provider: "Glamour Studio",
+                rating: 4.8,
+                reviews: 198,
+                price: 40,
+                image: "resources/service-categories/hair-stylists.jpg",
+                description: "Professional hair styling at your location",
+                features: ["Mobile service", "Latest trends", "Premium products"],
+                availability: "Available Today"
+            },
+            {
+                id: 10,
+                name: "Landscape Design",
+                category: "gardeners",
+                provider: "Green Thumb Pros",
+                rating: 4.7,
+                reviews: 167,
+                price: 35,
+                image: "resources/service-categories/gardeners.jpg",
+                description: "Beautiful landscape design and maintenance",
+                features: ["Custom designs", "Seasonal maintenance", "Sustainable practices"],
+                availability: "Available Next Week"
+            }
+        ];
+
+        let currentServices = [...servicesData];
+        let currentCategory = 'all';
+        let currentSort = 'rating';
+        let maxPrice = 100;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            renderServices();
+            setupEventListeners();
+            
+            // Check for URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            const search = urlParams.get('search');
+            
+            if (category) {
+                filterByCategory(category);
+            }
+            if (search) {
+                document.getElementById('search-input').value = search;
+                searchServices(search);
+            }
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            const searchInput = document.getElementById('search-input');
+            const priceRange = document.getElementById('price-range');
+            const sortSelect = document.getElementById('sort-select');
+
+            searchInput.addEventListener('input', debounce(function(e) {
+                searchServices(e.target.value);
+            }, 300));
+
+            priceRange.addEventListener('input', function(e) {
+                maxPrice = parseInt(e.target.value);
+                filterServices();
+            });
+
+            sortSelect.addEventListener('change', function(e) {
+                currentSort = e.target.value;
+                sortServices();
+                renderServices();
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            filterServices();
+        }
+
+        // Filter services
+        function filterServices() {
+            currentServices = servicesData.filter(service => {
+                const categoryMatch = currentCategory === 'all' || service.category === currentCategory;
+                const priceMatch = service.price <= maxPrice;
+                return categoryMatch && priceMatch;
+            });
+            
+            sortServices();
+            renderServices();
+        }
+
+        // Search services
+        function searchServices(query) {
+            if (!query.trim()) {
+                filterServices();
+                return;
+            }
+
+            currentServices = servicesData.filter(service => {
+                const searchTerm = query.toLowerCase();
+                return service.name.toLowerCase().includes(searchTerm) ||
+                       service.description.toLowerCase().includes(searchTerm) ||
+                       service.provider.toLowerCase().includes(searchTerm) ||
+                       service.features.some(feature => feature.toLowerCase().includes(searchTerm));
+            });
+
+            sortServices();
+            renderServices();
+        }
+
+        // Sort services
+        function sortServices() {
+            switch (currentSort) {
+                case 'rating':
+                    currentServices.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'price-low':
+                    currentServices.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    currentServices.sort((a, b) => b.price - a.price);
+                    break;
+                case 'reviews':
+                    currentServices.sort((a, b) => b.reviews - a.reviews);
+                    break;
+            }
+        }
+
+        // Render services
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const resultsCount = document.getElementById('results-count');
+            
+            resultsCount.textContent = currentServices.length;
+            
+            grid.innerHTML = currentServices.map(service => `
+                <div class="service-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100" data-service-id="${service.id}">
+                    <div class="relative">
+                        <img src="${service.image}" alt="${service.name}" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-gray-800">
+                            ${service.availability}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">${service.name}</h3>
+                            <div class="text-2xl font-bold text-red-500">$${service.price}/hr</div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">by ${service.provider}</p>
+                        <p class="text-gray-700 mb-4 leading-relaxed">${service.description}</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                ${'⭐'.repeat(Math.floor(service.rating))}
+                            </div>
+                            <span class="ml-2 text-gray-600 text-sm">${service.rating} (${service.reviews} reviews)</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-sm font-medium text-gray-700 mb-2">Features:</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${service.features.map(feature => `
+                                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs">${feature}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button onclick="viewServiceDetails(${service.id})" 
+                                    class="flex-1 bg-gray-100 text-gray-800 py-2 px-4 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                                View Details
+                            </button>
+                            <button onclick="bookService(${service.id})" 
+                                    class="flex-1 bg-gradient-to-r from-red-500 to-pink-500 text-white py-2 px-4 rounded-full font-medium hover:shadow-lg transition-all duration-300">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Animate cards
+            anime({
+                targets: '.service-card',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutCubic'
+            });
+        }
+
+        // View service details
+        function viewServiceDetails(serviceId) {
+            const service = servicesData.find(s => s.id === serviceId);
+            if (service) {
+                // Create modal
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                        <div class="relative">
+                            <img src="${service.image}" alt="${service.name}" class="w-full h-64 object-cover rounded-t-2xl">
+                            <button onclick="this.closest('.fixed').remove()" 
+                                    class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2 hover:bg-white transition-colors">
+                                ✕
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-3xl font-bold text-gray-800">${service.name}</h2>
+                                <div class="text-3xl font-bold text-red-500">$${service.price}/hr</div>
+                            </div>
+                            <p class="text-lg text-gray-600 mb-4">by ${service.provider}</p>
+                            <p class="text-gray-700 mb-6 leading-relaxed">${service.description}</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-3">Service Features</h4>
+                                    <ul class="space-y-2">
+                                        ${service.features.map(feature => `
+                                            <li class="flex items-center text-gray-700">
+                                                <span class="text-green-500 mr-2">✓</span>
+                                                ${feature}
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-3">Provider Rating</h4>
+                                    <div class="flex items-center mb-2">
+                                        <div class="flex text-yellow-400">
+                                            ${'⭐'.repeat(Math.floor(service.rating))}
+                                        </div>
+                                        <span class="ml-2 text-gray-600">${service.rating} (${service.reviews} reviews)</span>
+                                    </div>
+                                    <p class="text-green-600 font-medium">${service.availability}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button onclick="this.closest('.fixed').remove()" 
+                                        class="flex-1 bg-gray-100 text-gray-800 py-3 px-6 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                                    Close
+                                </button>
+                                <button onclick="bookService(${service.id})" 
+                                        class="flex-1 bg-gradient-to-r from-red-500 to-pink-500 text-white py-3 px-6 rounded-full font-medium hover:shadow-lg transition-all duration-300">
+                                    Book This Service
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        // Book service
+        function bookService(serviceId) {
+            const service = servicesData.find(s => s.id === serviceId);
+            if (service) {
+                // Show notification
+                if (window.HuluService) {
+                    window.HuluService.showNotification(`Booking ${service.name}...`, 'info');
+                }
+                
+                // Redirect to providers page
+                setTimeout(() => {
+                    window.location.href = `providers.html?service=${serviceId}`;
+                }, 1000);
+            }
+        }
+
+        // Load more services (placeholder)
+        function loadMoreServices() {
+            const button = event.target;
+            button.textContent = 'Loading...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.textContent = 'Load More Services';
+                button.disabled = false;
+                
+                if (window.HuluService) {
+                    window.HuluService.showNotification('All services loaded!', 'info');
+                }
+            }, 1500);
+        }
+
+        // Initialize charts
+        function initializeCharts() {
+            // Popular services chart
+            const popularChart = echarts.init(document.getElementById('popular-services-chart'));
+            popularChart.setOption({
+                tooltip: {
+                    trigger: 'item'
+                },
+                series: [{
+                    type: 'pie',
+                    radius: '70%',
+                    data: [
+                        { value: 35, name: 'Cleaning Services' },
+                        { value: 25, name: 'Childcare' },
+                        { value: 20, name: 'Home Repairs' },
+                        { value: 12, name: 'Personal Care' },
+                        { value: 8, name: 'Transportation' }
+                    ],
+                    emphasis: {
+                        itemStyle: {
+                            shadowBlur: 10,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        }
+                    },
+                    color: ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7']
+                }]
+            });
+
+            // Pricing chart
+            const pricingChart = echarts.init(document.getElementById('pricing-chart'));
+            pricingChart.setOption({
+                tooltip: {
+                    trigger: 'axis'
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Maids', 'Babysitters', 'Plumbers', 'Electricians', 'Chefs', 'Cleaners']
+                },
+                yAxis: {
+                    type: 'value',
+                    name: 'Price per Hour ($)'
+                },
+                series: [{
+                    data: [25, 20, 45, 40, 50, 30],
+                    type: 'bar',
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: '#FF6B6B' },
+                            { offset: 1, color: '#FF8E8E' }
+                        ])
+                    }
+                }]
+            });
+
+            // Make charts responsive
+            window.addEventListener('resize', function() {
+                popularChart.resize();
+                pricingChart.resize();
+            });
+        }
+
+        // Utility function for debouncing
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>
